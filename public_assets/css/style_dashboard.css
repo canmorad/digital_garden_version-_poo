@@ -1,0 +1,297 @@
+body {
+  background: #ddd;
+}
+h2 {
+  margin: 85px 0px 10px 20px;
+  font-family: "Kranky", "sans-serif ", "Work Sans", "PT Serif", "Playfair Display", "Open Sans";
+}
+h2 .username {
+  color: red;
+}
+.content-dashboard {
+  display: flex;
+  justify-content: center;
+}
+.content-dashboard .container {
+  width: 90%;
+}
+.content-dashboard .container .cords-notes {
+  display: flex;
+  align-items: center;
+  row-gap: 15px;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 10px;
+}
+.content-dashboard .container .cords-notes .card-note {
+  padding: 10px;
+  width: 350px;
+  height: 75px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  background: white;
+  row-gap: 10px;
+  border-radius: 5px;
+}
+.content-dashboard .container .cords-notes .card-note .titre {
+  font-weight: bold;
+}
+.content-dashboard .container .search {
+  display: flex;
+  align-items: center;
+  column-gap: 5px;
+  position: relative;
+}
+.content-dashboard .container .search select {
+  border: none;
+  width: 15px;
+  background: transparent;
+}
+.content-dashboard .container .search .box-search {
+  position: relative;
+}
+.content-dashboard .container .search .box-search i {
+  position: absolute;
+  top: 25%;
+  left: 5px;
+  color: #bcbaba;
+}
+.content-dashboard .container .search .box-search .rechercher {
+  width: 250px;
+  height: 35px;
+  padding: 10px 10px 10px 40px;
+  border-radius: 5px;
+  border: 1px solid #bcbaba;
+  outline: none;
+}
+.content-dashboard .container .ajouter-note-btn {
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  background: #211A2C;
+  color: white;
+  border-radius: 50%;
+  position: fixed;
+  right: 20px;
+  bottom: 100px;
+  padding: 5px;
+}
+.content-dashboard .container .ajouter-note-btn ion-icon {
+  font-size: 30px;
+}
+.content-dashboard .container .ajouter-theme-btn {
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  background: #211A2C;
+  color: white;
+  border-radius: 50%;
+  position: fixed;
+  right: 20px;
+  bottom: 200px;
+  font-family: "Kranky", "sans-serif ", "Work Sans", "PT Serif", "Playfair Display", "Open Sans";
+}
+.section-ajouter-note {
+  display: none;
+  z-index: 3000;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100%;
+  background: white;
+  position: fixed;
+  inset: 0;
+}
+.section-ajouter-note .section-header {
+  display: flex;
+  column-gap: 100px;
+  align-items: center;
+  height: 70px;
+  border-bottom: 1px solid #D10404;
+  position: relative;
+}
+.section-ajouter-note .section-header button {
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  color: black;
+}
+.section-ajouter-note .section-header button:hover {
+  color: red;
+}
+.section-ajouter-note .section-header .remove-note-btn {
+  display: none;
+}
+.section-ajouter-note .note-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+}
+.section-ajouter-note .note-content .container {
+  width: 95%;
+}
+.section-ajouter-note .note-box {
+  margin-top: 15px;
+}
+.section-ajouter-note .note-box .save-note-btn {
+  position: absolute;
+  top: 18px;
+  right: 10px;
+  border: none;
+  font-weight: bold;
+  background: transparent;
+  font-size: 25px;
+  color: black;
+}
+.section-ajouter-note .note-box .save-note-btn:hover {
+  color: red;
+}
+.section-ajouter-note .note-box .contenu {
+  margin: 10px;
+  width: 100%;
+  height: calc(100vh - 175px);
+  border: none;
+  outline: none;
+}
+.section-ajouter-note .note-box .modale-ajouter-theme {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 250px;
+  display: none;
+  justify-content: center;
+}
+.section-ajouter-note .note-box .modale-ajouter-theme .container {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  width: 320px;
+  padding: 10px 20px 10px 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px #ddd;
+}
+.section-ajouter-note .note-box .modale-ajouter-theme .container .couleur-nom {
+  display: flex;
+  column-gap: 10px;
+  width: 100%;
+  padding: 0px 0px 10px 0px;
+}
+.section-ajouter-note .note-box .modale-ajouter-theme .container .couleur-nom .color {
+  width: 50px;
+}
+.section-ajouter-note .note-box .modale-ajouter-theme .container .couleur-nom .nom {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid black;
+  outline: none;
+}
+.section-ajouter-note .note-box .modale-ajouter-theme .container .limit {
+  border: none;
+  border-bottom: 1px solid black;
+  outline: none;
+  padding: 10px 0px 10px 0px;
+}
+.section-ajouter-note .note-box .modale-ajouter-theme .container p {
+  font-size: 20px;
+  text-align: center;
+}
+.section-ajouter-note .note-box .modale-ajouter-theme .container .buttons {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0px 10px 0px;
+}
+.section-ajouter-note .note-box .modale-ajouter-theme .container .buttons button,
+.section-ajouter-note .note-box .modale-ajouter-theme .container .buttons input {
+  color: blue;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+}
+.section-ajouter-note .note-box .titre {
+  width: 100%;
+  border: none;
+  outline: none;
+}
+.section-ajouter-note .note-box .titre::placeholder {
+  font-family: 20px;
+  font-weight: bold;
+  color: black;
+}
+.section-ajouter-note .note-box .categorie-content {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  position: relative;
+}
+.section-ajouter-note .note-box .categorie-content .categorie {
+  display: flex;
+  column-gap: 3px;
+  align-items: center;
+}
+.section-ajouter-note .note-box .categorie-content .categorie .select {
+  font-size: 20px;
+}
+.section-ajouter-note .note-box .categorie-content .importance {
+  display: flex;
+  column-gap: 3px;
+  align-items: center;
+}
+.section-ajouter-note .note-box .categorie-content .modale-etoile {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 30px;
+  right: 0;
+  width: 200px;
+  box-shadow: 0 2px 8px #ddd;
+  border-radius: 5px;
+  background: white;
+}
+.section-ajouter-note .note-box .categorie-content .modale-etoile span {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0px 10px 10px;
+}
+.section-ajouter-note .note-box .categorie-content .categorie-all {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  max-height: 300px;
+  overflow-y: auto;
+  top: 30px;
+  left: 0;
+  width: 200px;
+  box-shadow: 0 2px 8px #ddd;
+  border-radius: 5px;
+  background: white;
+}
+.section-ajouter-note .note-box .categorie-content .categorie-all span {
+  display: flex;
+  column-gap: 10px;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0px 10px 10px;
+}
+.section-ajouter-note .note-box .categorie-content .categorie-all .ajouter-theme {
+  color: blue;
+  border: none;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background: transparent;
+  padding: 10px 0px 10px 10px;
+  font-weight: bold;
+}
+.section-ajouter-note .note-box .categorie-content .categorie-all .ajouter-theme p {
+  text-align: center;
+}

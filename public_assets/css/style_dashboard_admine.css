@@ -1,0 +1,97 @@
+.content-dashboard {
+  margin-top: 100px;
+  display: flex;
+  justify-content: center;
+}
+.content-dashboard .container {
+  width: 95%;
+}
+.topbar {
+  position: sticky;
+  top: 70px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ddd;
+  padding: 10px 5px;
+}
+.topbar .search-box {
+  flex: 1;
+  position: relative;
+}
+.topbar .search-box i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+}
+.topbar .search-box input {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px 0 38px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+.topbar .filter {
+  width: 100px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: white;
+  font-size: 14px;
+  text-align: center;
+}
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+.users-grid .user-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+.users-grid .user-card:hover {
+  transform: translateY(-3px);
+}
+.users-grid .user-card .user-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.users-grid .user-card .user-email {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 10px;
+}
+.users-grid .user-card .user-actions {
+  display: flex;
+  gap: 10px;
+}
+.users-grid .user-card .user-actions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.users-grid .user-card .user-actions button.accepter {
+  background: #28a745;
+  color: white;
+}
+.users-grid .user-card .user-actions button.accepter:hover {
+  background: #218838;
+}
+.users-grid .user-card .user-actions button.bloquer {
+  background: #dc3545;
+  color: white;
+}
+.users-grid .user-card .user-actions button.bloquer:hover {
+  background: #c82333;
+}
