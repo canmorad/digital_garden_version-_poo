@@ -11,7 +11,7 @@ class Connection
 
     }
 
-    private function __wakeup(){}
+    // private function __wakeup(){}
 
     public static function getConnection()
     {

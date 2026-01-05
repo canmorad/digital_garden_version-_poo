@@ -10,7 +10,11 @@ body {
 }
 
 h2 {
-    margin: 80px 0 10px 15px;
+    margin: 90px 0 10px 15px;
+
+    .username {
+        color: red;
+    }
 }
 
 .content-dashboard {
@@ -71,7 +75,9 @@ h2 {
         border-radius: 10px;
         transition: transform 0.2s;
 
-        &:hover { transform: translateY(-3px); }
+        &:hover {
+            transform: translateY(-3px);
+        }
 
         .note-title {
             font-weight: bold;
@@ -114,6 +120,12 @@ h2 {
         flex-direction: column;
     }
 
+    .add-note-container form {
+        flex: 1;
+       display: flex;
+       flex-direction: column;
+    }
+
     .add-note-header {
         height: 60px;
         display: flex;
@@ -131,6 +143,10 @@ h2 {
             border: none;
             background: none;
             font-size: 18px;
+        }
+
+        .delete-note{
+            display: none;
         }
     }
 
@@ -203,7 +219,6 @@ h2 {
         }
     }
 
-
     .save-note-btn {
         position: fixed;
         bottom: 20px;
@@ -219,10 +234,11 @@ h2 {
 }
 
 .theme-modal {
+    display: none;
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.6);
-    display: flex;
+    // display: flex;
     align-items: center;
     justify-content: center;
     z-index: 5000;
@@ -357,7 +373,7 @@ h2 {
         }
 
         &.active {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(8, 98, 201, 0.15);
             font-weight: 600;
         }
 
@@ -573,10 +589,10 @@ h2 {
     border: 1px solid #555;
     transition: all 0.2s ease;
 
-    i.fa-bookmark {
-        color: #D10404;
-        font-size: 16px;
-    }
+    // i.fa-bookmark {
+    //     color: #D10404;
+    //     font-size: 16px;
+    // }
 
     span {
         font-weight: 500;

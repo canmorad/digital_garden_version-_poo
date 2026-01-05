@@ -9,12 +9,10 @@ class User
     private $statut;
     private $dateInscription;
 
-    public function __construct($nomComplet, $nomUtilisateur, $motDePasse, $dateInscription = null)
+    public function __construct($nomUtilisateur, $motDePasse)
     {
-        $this->nomComplet = $nomComplet;
         $this->nomUtilisateur = $nomUtilisateur;
         $this->motDePasse = $motDePasse;
-        $this->dateInscription = $dateInscription ?? date('Y-m-d');
     }
 
     public function getId()
@@ -50,5 +48,14 @@ class User
     public function setStatut($statut)
     {
         $this->statut = $statut;
+    }
+
+    public function setId($id)
+    {
+        $this->id = $id;
+    }
+    public function setNomComplet($nomComplet)
+    {
+        $this->nomComplet = $nomComplet;
     }
 }

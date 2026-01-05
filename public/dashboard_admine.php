@@ -1,3 +1,18 @@
+<?php
+session_start();
+
+if (!isset($_SESSION["idUser"])) {
+    header("location: ../public/login.php");
+    exit;
+}
+
+require_once '../repository/UserRepository.php';
+require_once '../config/Connection.php';
+
+$userRepo = new UserRepository(Connection::getConnection());
+$users = $userRepo->getAllUsers();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -36,68 +51,39 @@
 
             <div class="users-grid">
                 <!-- Exemple d'utilisateur -->
-                <div class="user-card" data-status="pending" id-user="1">
-                    <p class="user-name">Morad Benaissa</p>
-                    <p class="user-email">morad@example.com</p>
-                    <div class="user-actions">
-                        <button class="accepter">Accepter</button>
-                        <button class="bloquer">Bloquer</button>
-                    </div>
-                </div>
+                <?php foreach ($users as $user): ?>
+                    <?php if ($user['role'] === 'gardener'): ?>
 
-                <div class="user-card" data-status="accepter" id-user="2">
-                    <p class="user-name">Said Aabilla</p>
-                    <p class="user-email">said@example.com</p>
-                    <div class="user-actions">
-                        <button class="accepter">Accepter</button>
-                        <button class="bloquer">Bloquer</button>
-                    </div>
-                </div>
+                        <form method="post" action="../business_logic/Auth.php" class="user-card"
+                            data-status="<?= $user['statut'] ?>">
 
-                <div class="user-card" data-status="pending" id-user="1">
-                    <p class="user-name">Morad Benaissa</p>
-                    <p class="user-email">morad@example.com</p>
-                    <div class="user-actions">
-                        <button class="accepter">Accepter</button>
-                        <button class="bloquer">Bloquer</button>
-                    </div>
-                </div>
+                            <input type="hidden" name="idUser" value="<?= $user['id'] ?>">
 
-                <div class="user-card" data-status="accepter" id-user="2">
-                    <p class="user-name">Said Aabilla</p>
-                    <p class="user-email">said@example.com</p>
-                    <div class="user-actions">
-                        <button class="accepter">Accepter</button>
-                        <button class="bloquer">Bloquer</button>
-                    </div>
-                </div>
+                            <p class="user-name"><?= htmlspecialchars($user['nomcomplet']) ?></p>
+                            <p class="user-email"><?= htmlspecialchars($user['nomutilisateur']) ?></p>
 
-                <div class="user-card" data-status="pending" id-user="1">
-                    <p class="user-name">Morad Benaissa</p>
-                    <p class="user-email">morad@example.com</p>
-                    <div class="user-actions">
-                        <button class="accepter">Accepter</button>
-                        <button class="bloquer">Bloquer</button>
-                    </div>
-                </div>
+                            <div class="user-actions">
 
-                <div class="user-card" data-status="accepter" id-user="2">
-                    <p class="user-name">Said Aabilla</p>
-                    <p class="user-email">said@example.com</p>
-                    <div class="user-actions">
-                        <button class="accepter">Accepter</button>
-                        <button class="bloquer">Bloquer</button>
-                    </div>
-                </div>
+                                <!-- Bouton Accepter -->
+                                <button type="submit" name="accepter" value="accepter"
+                                    class="accepter <?= $user['statut'] === 'actif' ? 'disabled' : '' ?>"
+                                    <?= $user['statut'] === 'actif' ? 'disabled' : '' ?>>
+                                    Accepter
+                                </button>
 
-                <div class="user-card" data-status="bloque" id-user="3">
-                    <p class="user-name">Sara Elmar</p>
-                    <p class="user-email">sara@example.com</p>
-                    <div class="user-actions">
-                        <button class="accepter">Accepter</button>
-                        <button class="bloquer">Bloquer</button>
-                    </div>
-                </div>
+                                <!-- Bouton Bloquer -->
+                                <button type="submit" name="bloquer" value="bloquer"
+                                    class="bloquer <?= $user['statut'] === 'bloque' ? 'disabled' : '' ?>"
+                                    <?= $user['statut'] === 'bloque' ? 'disabled' : '' ?>>
+                                    Bloquer
+                                </button>
+
+                            </div>
+                        </form>
+
+
+                    <?php endif; ?>
+                <?php endforeach; ?>
             </div>
 
         </div>
@@ -106,4 +92,5 @@
     <?php include '../includes/footer.php'; ?>
     <script src="../public_assets/js/dashboard_admine.js"></script>
 </body>
+
 </html>

@@ -19,7 +19,7 @@
             <ul class="menu">
                 <li><a href="register.php">S'inscrire</a></li>
                 <li><a href="login.php">Se connecter</a></li>
-                <li><a href="#">À propos de nous</a></li>
+                <li><a href="propos.php">À propos de nous</a></li>
             </ul>
         </nav>
     </div>

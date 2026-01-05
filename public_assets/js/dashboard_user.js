@@ -15,6 +15,29 @@ const ajouterThemeBtn = document.querySelector('.ajouter-theme');
 const importanceBtn = document.querySelector('.importance-btn');
 const modaleEtoile = document.querySelector('.modale-etoile');
 const importanceSpans = modaleEtoile.querySelectorAll('span');
+const cardsNottes = document.querySelector('.notes-grid');
+const deleteNote = document.querySelector('.delete-note');
+
+cardsNottes.querySelectorAll('.note-card').forEach((card) => {
+    card.addEventListener('click', () => {
+        let id = card.getAttribute('id-note');
+        let idTheme = card.getAttribute('idTheme');
+        let nomTheme = card.getAttribute('nomTheme');
+        let con = card.getAttribute('contenu');
+        let imt = card.getAttribute('importance');
+        addNoteSection.querySelector('.note-title-input').value = card.querySelector('.note-title').textContent;
+        addNoteSection.querySelector('.idNote').value = id;
+        addNoteSection.querySelector('.nom-categorie').textContent = nomTheme;
+        addNoteSection.querySelector('.categorie-value').value = idTheme;
+        addNoteSection.querySelector('.importance-value').value = imt;
+        addNoteSection.querySelector('.nombre-etoile').textContent = imt;
+        addNoteSection.querySelector('.note-content').value = con;
+        addNoteSection.style.display = 'block';
+
+        deleteNote.style.display = 'block';
+        deleteNote.value = id;
+    });
+});
 
 categoryBtn.addEventListener('click', () => {
     categorieAll.style.display = categorieAll.style.display === 'flex' ? 'none' : 'flex';
@@ -26,6 +49,8 @@ categorieItems.forEach(item => {
         item.classList.add('active');
         const name = item.querySelector('.name').textContent;
         categoryBtn.querySelector('span').textContent = name;
+        const idTheme = item.getAttribute('data-theme');
+        categoryBtn.querySelector('.categorie-value').value = idTheme;
         categorieAll.style.display = 'none';
     });
 });
@@ -77,7 +102,7 @@ ajouterThemeBtn.addEventListener('click', () => {
 });
 
 cancelTheme.addEventListener('click', () => {
-    themeModal.style.display = 'none';
+    themeModal.style.display = 'none ';
 });
 
 themeModal.addEventListener('click', (e) => {
@@ -95,6 +120,7 @@ importanceBtn.addEventListener('click', (e) => {
 importanceSpans.forEach(span => {
     span.addEventListener('click', () => {
         const value = span.dataset.importance;
+        importanceBtn.querySelector('.importance-value').value = span.getAttribute('data-importance');
         importanceBtn.querySelector('span').textContent = `Importance: ${value}`;
         modaleEtoile.style.display = 'none';
     });
@@ -125,8 +151,8 @@ options.forEach(opt => {
     });
 });
 
-modal.addEventListener('click', e => { if(e.target === modal) modal.style.display = 'none'; });
+modal.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
 
-document.addEventListener('click', e => { if(!dropdown.contains(e.target)) modal.style.display = 'none'; });
+document.addEventListener('click', e => { if (!dropdown.contains(e.target)) modal.style.display = 'none'; });
 
 

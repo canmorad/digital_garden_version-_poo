@@ -1,6 +1,6 @@
 <?php
 
-class UtilisateurRole
+class UserRole
 {
     private $id;
     private $utilisateur;
@@ -11,6 +11,16 @@ class UtilisateurRole
         $this->utilisateur = $utilisateur;
         $this->role = $role;
     }
+
+    public function setUtilisateur($utilisateur)
+    {
+        $this->utilisateur = $utilisateur;
+    } 
+
+    public function setRole($role)
+    {
+        $this->role = $role;
+    } 
 
     public function getUtilisateurId()
     {
@@ -27,7 +37,7 @@ class UtilisateurRole
         return $this->utilisateur;
     }
 
-    public function geRole()
+    public function getRole()
     {
         return $this->role;
     }

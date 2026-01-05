@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,7 +24,7 @@
 
         <section class="section-form">
             <div class="register-box">
-                <form class="form-register" method="POST" action="register.php">
+                <form class="form-register" method="POST" action="../business_logic/Auth.php">
                     <h2>S'inscrire</h2>
 
                     <div class="input-box fullname">
@@ -65,7 +69,7 @@
 
                     </div>
 
-                    <button class="register" type="submit">S'inscrire</button>
+                    <button type="submit" name="register" value="register" class="register">S'inscrire</button>
                     <div class="register-link">
                         <p>
                             Vous avez déjà un compte ?
@@ -77,8 +81,8 @@
 
         </section>
 
-        <<?php include '../includes/footer.php'; ?>
-        <script src="../public_assets/js/validation_form.js"></script>
+        <?php include '../includes/footer.php'; ?>
+        <!-- <script src="../public_assets/js/validation_form.js"></script> -->
 </body>
 
 </html>

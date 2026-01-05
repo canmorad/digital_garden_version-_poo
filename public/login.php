@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,36 +22,30 @@
 
     <?php include '../includes/header_index.php'; ?>
 
-    <section class="section-form ">
+    <section class="section-form">
         <div class="login-box">
 
-            <form class="form-login" method="GET" action="login.php">
+            <form class="form-login" method="POST" action="../business_logic/Auth.php">
                 <h2>Se connecter</h2>
 
                 <div class="input-box username">
                     <span class="icon">
                         <i class="fa-regular fa-circle-user"></i>
                     </span>
-                    <label for="username">Nom d'utilisateur
-                        <span style="color: red;"></label>
-                    <input type="text" id="username" name="username"
-                        value="<?= !empty($values[0]) ? $values[0] : '' ?>">
-
-
+                    <label for="username">Nom d'utilisateur <span
+                            style="color: red"><?= isset($_SESSION["errorLogin"])? $_SESSION["errorLogin"] : "" ?></span></label>
+                    <input type="text" id="username" name="username" value="">
                 </div>
 
                 <div class="input-box password">
                     <span class="icon">
                         <i class="fa-solid fa-key"></i>
                     </span>
-                    <label for="password" name="password">Mot de passe <span></span></label>
-                    <input type="password" id="password" name="password"
-                        value="<?= !empty($values[1]) ? $values[1] : '' ?>">
-
-
+                    <label for="password" name="password">Mot de passe </label>
+                    <input type="password" id="password" name="password" value="">
                 </div>
 
-                <button class="register" type="submit">Se connecter</button>
+                <button type="submit" name="login" class="register">Se connecter</button>
 
                 <div class="register-link">
                     <p>
@@ -57,11 +55,10 @@
                 </div>
             </form>
         </div>
-
     </section>
 
     <?php include '../includes/footer.php'; ?>
-    <script src="../public_assets/js/validation_form.js"></script>
+    <!-- <script src="../public_assets/js/validation_form.js"></script> -->
 </body>
 
 </html>

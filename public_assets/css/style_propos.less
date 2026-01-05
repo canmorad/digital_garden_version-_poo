@@ -1,0 +1,75 @@
+.apropos {
+    min-height: calc(100vh - 160px);
+    background: #000;
+    padding-top: 80px;
+}
+
+.apropos-hero {
+    background: linear-gradient(135deg, #211A2C, #393245);
+    text-align: center;
+    padding: 60px 20px;
+
+    h1 {
+        font-family: "Kranky", cursive;
+        color: #fff;
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #ccc;
+        font-size: 18px;
+        max-width: 600px;
+        margin: auto;
+    }
+}
+
+.apropos-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 50px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    background: #211A2C;
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    i {
+        font-size: 40px;
+        color: #D10404;
+        margin-bottom: 15px;
+    }
+
+    h3 {
+        color: #fff;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #bbb;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+}
+
+@media (max-width: 480px) {
+    .apropos-hero h1 {
+        font-size: 26px;
+    }
+
+    .apropos-hero p {
+        font-size: 15px;
+    }
+}

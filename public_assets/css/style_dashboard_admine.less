@@ -61,10 +61,12 @@
         background: white;
         border-radius: 10px;
         padding: 15px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         transition: transform 0.2s;
 
-        &:hover { transform: translateY(-3px); }
+        &:hover {
+            transform: translateY(-3px);
+        }
 
         .user-name {
             font-weight: bold;
@@ -89,12 +91,31 @@
                 cursor: pointer;
                 transition: 0.2s;
 
-                &.accepter { background: #28a745; color: white; }
-                &.accepter:hover { background: #218838; }
+                &.accepter {
+                    background: #28a745;
+                    color: white;
+                }
 
-                &.bloquer { background: #dc3545; color: white; }
-                &.bloquer:hover { background: #c82333; }
+                &.accepter:hover {
+                    background: #218838;
+                }
+
+                &.bloquer {
+                    background: #dc3545;
+                    color: white;
+                }
+
+                &.bloquer:hover {
+                    background: #c82333;
+                }
             }
         }
+
+        .user-actions button.disabled {
+            background-color: #999;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
     }
 }
